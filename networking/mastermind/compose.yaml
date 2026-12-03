@@ -1,0 +1,24 @@
+services:
+  player_a:
+    build: .
+    container_name: mastermind-a
+    command: ["sleep", "infinity"]
+    networks:
+      demo_net:
+        ipv4_address: 172.28.50.2
+
+  player_b:
+    build: .
+    container_name: mastermind-b
+    command: ["sleep", "infinity"]
+    networks:
+      demo_net:
+        ipv4_address: 172.28.50.3
+
+networks:
+  demo_net:
+    name: mastermind-demo-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.50.0/24
